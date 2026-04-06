@@ -3,6 +3,7 @@ import { Header } from "../Header";
 import { JsonEditorPanel } from "../JsonEditorPanel";
 import { BuildSettingsPanel } from "../BuildSettingsPanel";
 import { VoxelPreview } from "../VoxelPreview";
+import { exportToSchem, downloadSchem } from "../../lib/schemExporter";
 import type { ApartmentModel } from "@blockplan/shared/schema/apartmentModel";
 import type { VoxelGrid } from "@blockplan/shared/schema/voxelGrid";
 import type { ZodError } from "zod";
@@ -67,6 +68,19 @@ export function AppShell({
     setPendingSwitch(true);
   }, [onValidate]);
 
+  const handleExportSchem = useCallback(() => {
+    if (!voxelGrid) return;
+    try {
+      const name = parsedModel?.name ?? "blockplan-export";
+      const data = exportToSchem(voxelGrid, { name });
+      const filename = name.replace(/\s+/g, "_").toLowerCase();
+      downloadSchem(data, filename);
+    } catch (err) {
+      console.error("Export failed:", err);
+      alert(`Export failed: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }, [voxelGrid, parsedModel]);
+
   return (
     <div className={shellStyle}>
       <Header />
@@ -82,6 +96,8 @@ export function AppShell({
               onUpdatePalette={onUpdatePalette}
               onValidate={handleValidate}
               onLoadExample={onLoadExample}
+              onExportSchem={handleExportSchem}
+              canExport={hasModel}
             />
           ) : (
             <BuildSettingsPanel
@@ -91,6 +107,8 @@ export function AppShell({
               onUpdatePalette={onUpdatePalette}
               onValidate={handleValidate}
               onLoadExample={onLoadExample}
+              onExportSchem={handleExportSchem}
+              canExport={hasModel}
             />
           )}
         </aside>

@@ -14,6 +14,7 @@ import {
   buttonGroupStyle,
   btnPrimaryStyle,
   btnSecondaryStyle,
+  btnDisabledStyle,
 } from "./buildSettingsPanel.css";
 
 interface BuildSettingsPanelProps {
@@ -23,6 +24,8 @@ interface BuildSettingsPanelProps {
   onUpdatePalette: (patch: Partial<ApartmentModel["palette"]>) => void;
   onValidate: () => void;
   onLoadExample: () => void;
+  onExportSchem?: () => void;
+  canExport?: boolean;
 }
 
 type PaletteKey = keyof ApartmentModel["palette"];
@@ -43,6 +46,8 @@ export function BuildSettingsPanel({
   onUpdatePalette,
   onValidate,
   onLoadExample,
+  onExportSchem,
+  canExport = false,
 }: BuildSettingsPanelProps) {
   return (
     <div className={panelStyle}>
@@ -132,6 +137,13 @@ export function BuildSettingsPanel({
         </button>
         <button className={btnSecondaryStyle} onClick={onLoadExample}>
           Load Example
+        </button>
+        <button
+          className={`${btnSecondaryStyle} ${!canExport ? btnDisabledStyle : ""}`}
+          onClick={onExportSchem}
+          disabled={!canExport}
+        >
+          Export .schem
         </button>
       </div>
     </div>

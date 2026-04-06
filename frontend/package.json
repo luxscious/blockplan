@@ -10,10 +10,13 @@
   },
   "dependencies": {
     "@blockplan/shared": "*",
+    "@enginehub/schematicjs": "^0.10.0",
     "@react-three/drei": "^9.99.0",
     "@react-three/fiber": "^8.15.0",
     "@vanilla-extract/css": "^1.14.0",
     "@vanilla-extract/dynamic": "^2.1.1",
+    "buffer": "^6.0.3",
+    "fflate": "^0.8.2",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "three": "^0.161.0",

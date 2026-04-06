@@ -8,6 +8,10 @@ export default defineConfig({
   resolve: {
     alias: {
       "@blockplan/shared": path.resolve(__dirname, "../shared"),
+      buffer: "buffer",
     },
+  },
+  define: {
+    "global": "globalThis",
   },
 });

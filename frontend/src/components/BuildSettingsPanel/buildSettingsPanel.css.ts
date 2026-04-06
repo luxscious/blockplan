@@ -117,3 +117,9 @@ export const btnSecondaryStyle = style({
     backgroundColor: vars.color.surfaceContainerHigh,
   },
 });
+
+export const btnDisabledStyle = style({
+  opacity: 0.4,
+  cursor: "not-allowed",
+  pointerEvents: "none",
+});
